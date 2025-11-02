@@ -1,0 +1,134 @@
+{
+  "skills": {
+    "backend-dev-guidelines": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Backend API development patterns, controllers, services, repositories",
+      "promptTriggers": {
+        "keywords": [
+          "backend",
+          "controller",
+          "service",
+          "API",
+          "endpoint",
+          "route",
+          "database",
+          "repository",
+          "prisma",
+          "mongoose",
+          "sequelize"
+        ],
+        "intentPatterns": [
+          "(create|add|build|implement).*(route|endpoint|controller|service|API)",
+          "(how to|best practice).*(backend|API|controller|service)",
+          "(fix|debug|troubleshoot).*(backend|API|endpoint)",
+          "(refactor|improve).*(backend|controller|service)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/backend/**/*.ts",
+          "**/backend/**/*.js",
+          "**/server/**/*.ts",
+          "**/server/**/*.js",
+          "**/api/**/*.ts",
+          "**/api/**/*.js",
+          "**/controllers/**/*",
+          "**/services/**/*",
+          "**/repositories/**/*"
+        ],
+        "contentPatterns": [
+          "router\\.",
+          "export.*Controller",
+          "export.*Service",
+          "export.*Repository",
+          "@Controller",
+          "@Injectable",
+          "prisma\\.",
+          "mongoose\\.",
+          "sequelize\\."
+        ]
+      }
+    },
+    "frontend-dev-guidelines": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Frontend development patterns, React components, hooks, state management",
+      "promptTriggers": {
+        "keywords": [
+          "frontend",
+          "react",
+          "component",
+          "hook",
+          "state",
+          "UI",
+          "interface",
+          "page",
+          "view",
+          "layout",
+          "form",
+          "button"
+        ],
+        "intentPatterns": [
+          "(create|add|build).*(component|page|form|UI)",
+          "(how to|best practice).*(react|component|hook|state)",
+          "(fix|debug).*(UI|component|render|display)",
+          "(style|design).*(component|page|layout)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/src/components/**/*",
+          "**/src/pages/**/*",
+          "**/src/views/**/*",
+          "**/frontend/**/*",
+          "**/*.jsx",
+          "**/*.tsx"
+        ],
+        "contentPatterns": [
+          "import.*react",
+          "import.*React",
+          "useState",
+          "useEffect",
+          "function.*Component",
+          "const.*Component.*=",
+          "export.*function",
+          "JSX\\.Element"
+        ]
+      }
+    },
+    "skill-developer": {
+      "type": "meta",
+      "enforcement": "suggest",
+      "priority": "medium",
+      "description": "Guide for creating new skills following Anthropic best practices",
+      "promptTriggers": {
+        "keywords": [
+          "create skill",
+          "new skill",
+          "skill creation",
+          "make skill",
+          "build skill"
+        ],
+        "intentPatterns": [
+          "(create|make|build|add).*(skill|guideline)",
+          "how to.*(create|make|build).*skill"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          ".claude/skills/**/*"
+        ],
+        "contentPatterns": []
+      }
+    }
+  },
+  "rules": {
+    "maxSkillsPerPrompt": 3,
+    "priorityOrder": ["critical", "high", "medium", "low"],
+    "enableLogging": true,
+    "logFilePath": ".claude/hooks/skill-activation.log"
+  }
+}
